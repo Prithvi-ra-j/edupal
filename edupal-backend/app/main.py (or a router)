@@ -1,0 +1,13 @@
+from fastapi import FastAPI, Depends, Request
+from app.ai_engine.quiz_generator import generate_quiz  # or your actual import
+
+app = FastAPI()
+
+@app.post("/generate_quiz")
+async def generate_quiz_endpoint(request: Request):
+    data = await request.json()
+    topic = data.get("topic")
+    user_id = data.get("user_id")
+    # Optionally: num_questions = data.get("num_questions", 5)
+    quiz = generate_quiz(topic, user_id)
+    return {"quiz": quiz}
